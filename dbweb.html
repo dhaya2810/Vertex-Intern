@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DB Manager | Database Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --gray: #7f8c8d;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background-color: var(--accent);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            display: block;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 70%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--accent);
+            cursor: pointer;
+        }
+        
+        /* Main Layout */
+        .main-content {
+            display: flex;
+            margin-top: 90px;
+            min-height: calc(100vh - 90px);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            padding: 2rem 0;
+            position: fixed;
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+            transition: transform 0.3s;
+        }
+        
+        .sidebar-header {
+            padding: 0 2rem 1.5rem;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar-header h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.9rem 2rem;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--accent);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .sidebar-menu i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Content Area */
+        .content {
+            flex-grow: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            transition: margin-left 0.3s;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .page-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning);
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        /* Dashboard */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.2rem;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .stat-icon.blue {
+            background-color: var(--accent);
+        }
+        
+        .stat-icon.green {
+            background-color: var(--success);
+        }
+        
+        .stat-icon.orange {
+            background-color: var(--warning);
+        }
+        
+        .stat-icon.red {
+            background-color: var(--danger);
+        }
+        
+        .stat-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-info p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Tables */
+        .table-container {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        th {
+            padding: 1.2rem 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s;
+        }
+        
+        tbody tr:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        td {
+            padding: 1rem;
+            color: #555;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .action-btn.edit {
+            background-color: var(--warning);
+        }
+        
+        .action-btn.delete {
+            background-color: var(--danger);
+        }
+        
+        .action-btn.view {
+            background-color: var(--accent);
+        }
+        
+        /* Forms */
+        .form-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-header h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover {
+            color: var(--danger);
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .alert.success {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid var(--success);
+            color: #27ae60;
+        }
+        
+        .alert.error {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--danger);
+            color: #c0392b;
+        }
+        
+        .alert.warning {
+            background-color: rgba(243, 156, 18, 0.1);
+            border-left: 4px solid var(--warning);
+            color: #d35400;
+        }
+        
+        .alert-close {
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        /* Database View */
+        .database-view {
+            display: none;
+        }
+        
+        .database-view.active {
+            display: block;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: #ddd;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: #ddd;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-logo-icon {
+            background-color: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-logo-text h3 {
+            color: white;
+            font-size: 1.3rem;
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .sidebar {
+                transform: translateX(-100%);
+                z-index: 1001;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .content {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 1rem 0;
+            }
+            
+            .main-content {
+                margin-top: 80px;
+            }
+            
+            .content {
+                padding: 1.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .form-container {
+                padding: 1.5rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-container">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>DB Manager</h1>
+                        <p>Database Management System</p>
+                    </div>
+                </a>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links">
+                    <li><a href="#dashboard" class="active">Dashboard</a></li>
+                    <li><a href="#users">Users</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#orders">Orders</a></li>
+                    <li><a href="#settings">Settings</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Database Tables</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" data-table="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" data-table="users"><i class="fas fa-users"></i> Users Table</a></li>
+                <li><a href="#" data-table="products"><i class="fas fa-box"></i> Products Table</a></li>
+                <li><a href="#" data-table="orders"><i class="fas fa-shopping-cart"></i> Orders Table</a></li>
+                <li><a href="#" data-table="categories"><i class="fas fa-tags"></i> Categories Table</a></li>
+                <li><a href="#" data-table="customers"><i class="fas fa-user-friends"></i> Customers Table</a></li>
+            </ul>
+            
+            <div class="sidebar-header" style="margin-top: 2rem;">
+                <h3>Database Operations</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" data-table="create"><i class="fas fa-plus-circle"></i> Create Record</a></li>
+                <li><a href="#" data-table="backup"><i class="fas fa-download"></i> Backup Database</a></li>
+                <li><a href="#" data-table="import"><i class="fas fa-upload"></i> Import Data</a></li>
+                <li><a href="#" data-table="export"><i class="fas fa-file-export"></i> Export Data</a></li>
+                <li><a href="#" data-table="queries"><i class="fas fa-search"></i> Run Query</a></li>
+            </ul>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content" id="content">
+            <!-- Dashboard View -->
+            <div class="database-view active" id="dashboard">
+                <div class="page-header">
+                    <h2>Database Dashboard</h2>
+                    <button class="btn" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalProducts">0</h3>
+                            <p>Total Products</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalOrders">0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon red">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRevenue">$0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="page-header">
+                    <h2>Recent Activity</h2>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Action</th>
+                                <th>Table</th>
+                                <th>Record ID</th>
+                                <th>Timestamp</th>
+                                <th>User</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activityTable">
+                            <!-- Activity logs will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Users Table View -->
+            <div class="database-view" id="users">
+                <div class="page-header">
+                    <h2>Users Table</h2>
+                    <button class="btn btn-success" id="addUserBtn">
+                        <i class="fas fa-plus"></i> Add New User
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <!-- Users will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="empty-state" id="usersEmpty" style="display: none;">
+                    <i class="fas fa-users"></i>
+                    <h3>No Users Found</h3>
+                    <p>There are no users in the database. Click "Add New User" to create one.</p>
+                </div>
+            </div>
+            
+            <!-- Products Table View -->
+            <div class="database-view" id="products">
+                <div class="page-header">
+                    <h2>Products Table</h2>
+                    <button class="btn btn-success" id="addProductBtn">
+                        <i class="fas fa-plus"></i> Add New Product
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable">
+                            <!-- Products will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="empty-state" id="productsEmpty" style="display: none;">
+                    <i class="fas fa-box"></i>
+                    <h3>No Products Found</h3>
+                    <p>There are no products in the database. Click "Add New Product" to create one.</p>
+                </div>
+            </div>
+            
+            <!-- Orders Table View -->
+            <div class="database-view" id="orders">
+                <div class="page-header">
+                    <h2>Orders Table</h2>
+                    <button class="btn btn-success" id="addOrderBtn">
+                        <i class="fas fa-plus"></i> Add New Order
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <!-- Orders will be generated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="empty-state" id="ordersEmpty" style="display: none;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>No Orders Found</h3>
+                    <p>There are no orders in the database. Click "Add New Order" to create one.</p>
+                </div>
+            </div>
+            
+            <!-- Create Record View -->
+            <div class="database-view" id="create">
+                <div class="page-header">
+                    <h2>Create New Record</h2>
+                </div>
+                
+                <div class="form-container">
+                    <div class="form-header">
+                        <h3>Select Table</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tableSelect">Choose a table to add a record:</label>
+                        <select id="tableSelect" class="form-control">
+                            <option value="">-- Select Table --</option>
+                            <option value="users">Users Table</option>
+                            <option value="products">Products Table</option>
+                            <option value="orders">Orders Table</option>
+                            <option value="categories">Categories Table</option>
+                            <option value="customers">Customers Table</option>
+                        </select>
+                    </div>
+                    
+                    <div id="dynamicForm">
+                        <!-- Dynamic form will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Add/Edit Records -->
+    <div class="modal" id="recordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Record</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="recordForm">
+                    <!-- Form fields will be generated dynamically -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="modalCancel">Cancel</button>
+                <button class="btn btn-success" id="modalSubmit">Save Record</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div id="alertContainer" style="position: fixed; top: 100px; right: 20px; z-index: 2001; width: 350px; max-width: 90%;"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="footer-logo-text">
+                        <h3>DB Manager</h3>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 Database Management System. All rights reserved. | Version 2.1.4</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for the database
+        let database = {
+            users: [
+                { id: 1, username: 'admin', email: 'admin@example.com', role: 'Administrator', status: 'Active', created: '2023-01-15' },
+                { id: 2, username: 'johndoe', email: 'john@example.com', role: 'Manager', status: 'Active', created: '2023-02-20' },
+                { id: 3, username: 'janedoe', email: 'jane@example.com', role: 'Editor', status: 'Inactive', created: '2023-03-10' },
+                { id: 4, username: 'bobsmith', email: 'bob@example.com', role: 'Viewer', status: 'Active', created: '2023-04-05' },
+            ],
+            products: [
+                { id: 1, name: 'Laptop Pro', category: 'Electronics', price: 1299.99, stock: 45, status: 'In Stock' },
+                { id: 2, name: 'Wireless Mouse', category: 'Accessories', price: 29.99, stock: 120, status: 'In Stock' },
+                { id: 3, name: 'Mechanical Keyboard', category: 'Accessories', price: 89.99, stock: 0, status: 'Out of Stock' },
+                { id: 4, name: 'Monitor 27"', category: 'Electronics', price: 349.99, stock: 15, status: 'In Stock' },
+                { id: 5, name: 'USB-C Hub', category: 'Accessories', price: 39.99, stock: 75, status: 'In Stock' },
+            ],
+            orders: [
+                { id: 1, customer: 'John Smith', product: 'Laptop Pro', quantity: 1, total: 1299.99, status: 'Completed', date: '2023-05-10' },
+                { id: 2, customer: 'Alice Johnson', product: 'Wireless Mouse', quantity: 2, total: 59.98, status: 'Processing', date: '2023-05-12' },
+                { id: 3, customer: 'Robert Brown', product: 'Monitor 27"', quantity: 1, total: 349.99, status: 'Shipped', date: '2023-05-14' },
+                { id: 4, customer: 'Emily Davis', product: 'USB-C Hub', quantity: 3, total: 119.97, status: 'Pending', date: '2023-05-15' },
+            ],
+            activity: [
+                { id: 1, action: 'CREATE', table: 'users', recordId: 5, timestamp: '2023-05-16 10:30:22', user: 'admin' },
+                { id: 2, action: 'UPDATE', table: 'products', recordId: 3, timestamp: '2023-05-16 09:15:10', user: 'johndoe' },
+                { id: 3, action: 'DELETE', table: 'orders', recordId: 2, timestamp: '2023-05-15 16:45:33', user: 'admin' },
+                { id: 4, action: 'CREATE', table: 'products', recordId: 6, timestamp: '2023-05-15 14:20:18', user: 'janedoe' },
+                { id: 5, action: 'UPDATE', table: 'users', recordId: 3, timestamp: '2023-05-14 11:05:42', user: 'admin' },
+            ]
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+            
+            // Close sidebar when clicking outside on mobile
+            document.addEventListener('click', (e) => {
+                if (window.innerWidth <= 1200 && 
+                    !sidebar.contains(e.target) && 
+                    !menuToggle.contains(e.target) && 
+                    sidebar.classList.contains('active')) {
+                    sidebar.classList.remove('active');
+                }
+            });
+            
+            // Sidebar navigation
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all sidebar links
+                    document.querySelectorAll('.sidebar-menu a').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show the corresponding view
+                    const table = this.getAttribute('data-table');
+                    showTableView(table);
+                    
+                    // Close sidebar on mobile
+                    if (window.innerWidth <= 1200) {
+                        sidebar.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Initialize dashboard
+            updateDashboardStats();
+            renderActivityLogs();
+            renderUsersTable();
+            renderProductsTable();
+            renderOrdersTable();
+            
+            // Add record buttons
+            document.getElementById('addUserBtn').addEventListener('click', () => openRecordModal('users', null));
+            document.getElementById('addProductBtn').addEventListener('click', () => openRecordModal('products', null));
+            document.getElementById('addOrderBtn').addEventListener('click', () => openRecordModal('orders', null));
+            
+            // Refresh button
+            document.getElementById('refreshBtn').addEventListener('click', refreshData);
+            
+            // Table selector for create view
+            document.getElementById('tableSelect').addEventListener('change', function() {
+                const table = this.value;
+                if (table) {
+                    generateDynamicForm(table);
+                }
+            });
+            
+            // Modal close buttons
+            document.getElementById('modalClose').addEventListener('click', closeModal);
+            document.getElementById('modalCancel').addEventListener('click', closeModal);
+            
+            // Modal submit
+            document.getElementById('modalSubmit').addEventListener('click', submitRecordForm);
+            
+            // Show dashboard by default
+            showTableView('dashboard');
+        });
+        
+        // Show the selected table view
+        function showTableView(tableName) {
+            // Hide all views
+            document.querySelectorAll('.database-view').forEach(view => {
+                view.classList.remove('active');
+            });
+            
+            // Show the selected view
+            const view = document.getElementById(tableName);
+            if (view) {
+                view.classList.add('active');
+            }
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Update header nav based on table
+            if (tableName === 'dashboard') {
+                document.querySelector('.nav-links a[href="#dashboard"]').classList.add('active');
+            } else if (tableName === 'users') {
+                document.querySelector('.nav-links a[href="#users"]').classList.add('active');
+            } else if (tableName === 'products') {
+                document.querySelector('.nav-links a[href="#products"]').classList.add('active');
+            } else if (tableName === 'orders') {
+                document.querySelector('.nav-links a[href="#orders"]').classList.add('active');
+            }
+        }
+        
+        // Update dashboard statistics
+        function updateDashboardStats() {
+            document.getElementById('totalUsers').textContent = database.users.length;
+            document.getElementById('totalProducts').textContent = database.products.length;
+            document.getElementById('totalOrders').textContent = database.orders.length;
+            
+            // Calculate total revenue
+            const totalRevenue = database.orders.reduce((sum, order) => sum + parseFloat(order.total), 0);
+            document.getElementById('totalRevenue').textContent = '$' + totalRevenue.toFixed(2);
+        }
+        
+        // Render activity logs
+        function renderActivityLogs() {
+            const activityTable = document.getElementById('activityTable');
+            activityTable.innerHTML = '';
+            
+            database.activity.forEach(log => {
+                const row = document.createElement('tr');
+                
+                let actionColor = '#3498db';
+                if (log.action === 'CREATE') actionColor = '#2ecc71';
+                if (log.action === 'UPDATE') actionColor = '#f39c12';
+                if (log.action === 'DELETE') actionColor = '#e74c3c';
+                
+                row.innerHTML = `
+                    <td>${log.id}</td>
+                    <td><span style="color: ${actionColor}; font-weight: 600;">${log.action}</span></td>
+                    <td>${log.table}</td>
+                    <td>${log.recordId}</td>
+                    <td>${log.timestamp}</td>
+                    <td>${log.user}</td>
+                `;
+                
+                activityTable.appendChild(row);
+            });
+        }
+        
+        // Render users table
+        function renderUsersTable() {
+            const usersTable = document.getElementById('usersTable');
+            const emptyState = document.getElementById('usersEmpty');
+            usersTable.innerHTML = '';
+            
+            if (database.users.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            database.users.forEach(user => {
+                const row = document.createElement('tr');
+                
+                let statusColor = user.status === 'Active' ? '#2ecc71' : '#e74c3c';
+                
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>${user.username}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                    <td><span style="color: ${statusColor}">${user.status}</span></td>
+                    <td>${user.created}</td>
+                    <td class="actions">
+                        <div class="action-btn edit" data-id="${user.id}" data-table="users">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="action-btn delete" data-id="${user.id}" data-table="users">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                    </td>
+                `;
+                
+                usersTable.appendChild(row);
+            });
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('.action-btn.edit[data-table="users"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const user = database.users.find(u => u.id === id);
+                    if (user) openRecordModal('users', user);
+                });
+            });
+            
+            document.querySelectorAll('.action-btn.delete[data-table="users"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteRecord('users', id);
+                });
+            });
+        }
+        
+        // Render products table
+        function renderProductsTable() {
+            const productsTable = document.getElementById('productsTable');
+            const emptyState = document.getElementById('productsEmpty');
+            productsTable.innerHTML = '';
+            
+            if (database.products.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            database.products.forEach(product => {
+                const row = document.createElement('tr');
+                
+                let statusColor = product.status === 'In Stock' ? '#2ecc71' : '#e74c3c';
+                let stockColor = product.stock > 20 ? '#2ecc71' : (product.stock > 0 ? '#f39c12' : '#e74c3c');
+                
+                row.innerHTML = `
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>${product.category}</td>
+                    <td>$${product.price.toFixed(2)}</td>
+                    <td><span style="color: ${stockColor}">${product.stock}</span></td>
+                    <td><span style="color: ${statusColor}">${product.status}</span></td>
+                    <td class="actions">
+                        <div class="action-btn edit" data-id="${product.id}" data-table="products">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="action-btn delete" data-id="${product.id}" data-table="products">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                    </td>
+                `;
+                
+                productsTable.appendChild(row);
+            });
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('.action-btn.edit[data-table="products"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const product = database.products.find(p => p.id === id);
+                    if (product) openRecordModal('products', product);
+                });
+            });
+            
+            document.querySelectorAll('.action-btn.delete[data-table="products"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteRecord('products', id);
+                });
+            });
+        }
+        
+        // Render orders table
+        function renderOrdersTable() {
+            const ordersTable = document.getElementById('ordersTable');
+            const emptyState = document.getElementById('ordersEmpty');
+            ordersTable.innerHTML = '';
+            
+            if (database.orders.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            database.orders.forEach(order => {
+                const row = document.createElement('tr');
+                
+                let statusColor = '#f39c12';
+                if (order.status === 'Completed') statusColor = '#2ecc71';
+                if (order.status === 'Cancelled') statusColor = '#e74c3c';
+                
+                row.innerHTML = `
+                    <td>${order.id}</td>
+                    <td>${order.customer}</td>
+                    <td>${order.product}</td>
+                    <td>${order.quantity}</td>
+                    <td>$${parseFloat(order.total).toFixed(2)}</td>
+                    <td><span style="color: ${statusColor}">${order.status}</span></td>
+                    <td>${order.date}</td>
+                    <td class="actions">
+                        <div class="action-btn view" data-id="${order.id}" data-table="orders">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="action-btn edit" data-id="${order.id}" data-table="orders">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="action-btn delete" data-id="${order.id}" data-table="orders">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                    </td>
+                `;
+                
+                ordersTable.appendChild(row);
+            });
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('.action-btn.edit[data-table="orders"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const order = database.orders.find(o => o.id === id);
+                    if (order) openRecordModal('orders', order);
+                });
+            });
+            
+            document.querySelectorAll('.action-btn.delete[data-table="orders"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteRecord('orders', id);
+                });
+            });
+        }
+        
+        // Open modal for adding/editing records
+        function openRecordModal(table, record) {
+            const modal = document.getElementById('recordModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const form = document.getElementById('recordForm');
+            
+            // Clear form
+            form.innerHTML = '';
+            
+            // Set modal title
+            const tableNames = {
+                'users': 'User',
+                'products': 'Product',
+                'orders': 'Order'
+            };
+            
+            modalTitle.textContent = record ? `Edit ${tableNames[table]}` : `Add New ${tableNames[table]}`;
+            
+            // Generate form fields based on table
+            let fields = [];
+            
+            if (table === 'users') {
+                fields = [
+                    { name: 'username', label: 'Username', type: 'text', required: true },
+                    { name: 'email', label: 'Email', type: 'email', required: true },
+                    { name: 'role', label: 'Role', type: 'select', options: ['Administrator', 'Manager', 'Editor', 'Viewer'], required: true },
+                    { name: 'status', label: 'Status', type: 'select', options: ['Active', 'Inactive'], required: true }
+                ];
+            } else if (table === 'products') {
+                fields = [
+                    { name: 'name', label: 'Product Name', type: 'text', required: true },
+                    { name: 'category', label: 'Category', type: 'select', options: ['Electronics', 'Accessories', 'Clothing', 'Books', 'Home & Garden'], required: true },
+                    { name: 'price', label: 'Price', type: 'number', step: '0.01', required: true },
+                    { name: 'stock', label: 'Stock Quantity', type: 'number', required: true },
+                    { name: 'status', label: 'Status', type: 'select', options: ['In Stock', 'Out of Stock', 'Discontinued'], required: true }
+                ];
+            } else if (table === 'orders') {
+                // Get available products for dropdown
+                const productOptions = database.products.map(p => p.name);
+                
+                fields = [
+                    { name: 'customer', label: 'Customer Name', type: 'text', required: true },
+                    { name: 'product', label: 'Product', type: 'select', options: productOptions, required: true },
+                    { name: 'quantity', label: 'Quantity', type: 'number', required: true },
+                    { name: 'status', label: 'Status', type: 'select', options: ['Pending', 'Processing', 'Shipped', 'Completed', 'Cancelled'], required: true },
+                    { name: 'date', label: 'Order Date', type: 'date', required: true }
+                ];
+            }
+            
+            // Add hidden field for table and record ID
+            const tableInput = document.createElement('input');
+            tableInput.type = 'hidden';
+            tableInput.name = 'table';
+            tableInput.value = table;
+            form.appendChild(tableInput);
+            
+            const recordIdInput = document.createElement('input');
+            recordIdInput.type = 'hidden';
+            recordIdInput.name = 'id';
+            recordIdInput.value = record ? record.id : '';
+            form.appendChild(recordIdInput);
+            
+            // Create form fields
+            fields.forEach(field => {
+                const formGroup = document.createElement('div');
+                formGroup.className = 'form-group';
+                
+                const label = document.createElement('label');
+                label.textContent = field.label;
+                label.setAttribute('for', field.name);
+                
+                let input;
+                
+                if (field.type === 'select') {
+                    input = document.createElement('select');
+                    input.id = field.name;
+                    input.name = field.name;
+                    input.required = field.required;
+                    
+                    // Add options
+                    field.options.forEach(option => {
+                        const optionEl = document.createElement('option');
+                        optionEl.value = option;
+                        optionEl.textContent = option;
+                        input.appendChild(optionEl);
+                    });
+                } else {
+                    input = document.createElement('input');
+                    input.type = field.type;
+                    input.id = field.name;
+                    input.name = field.name;
+                    input.required = field.required;
+                    
+                    if (field.step) {
+                        input.step = field.step;
+                    }
+                }
+                
+                // Set value if editing
+                if (record && record[field.name] !== undefined) {
+                    if (field.type === 'select') {
+                        input.value = record[field.name];
+                    } else {
+                        input.value = record[field.name];
+                    }
+                }
+                
+                formGroup.appendChild(label);
+                formGroup.appendChild(input);
+                form.appendChild(formGroup);
+            });
+            
+            // Add total field for orders (calculated)
+            if (table === 'orders' && record) {
+                const totalGroup = document.createElement('div');
+                totalGroup.className = 'form-group';
+                
+                const totalLabel = document.createElement('label');
+                totalLabel.textContent = 'Total';
+                
+                const totalInput = document.createElement('input');
+                totalInput.type = 'text';
+                totalInput.value = '$' + record.total;
+                totalInput.disabled = true;
+                
+                totalGroup.appendChild(totalLabel);
+                totalGroup.appendChild(totalInput);
+                form.appendChild(totalGroup);
+            }
+            
+            // Show modal
+            modal.classList.add('active');
+        }
+        
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('recordModal');
+            modal.classList.remove('active');
+        }
+        
+        // Submit record form
+        function submitRecordForm() {
+            const form = document.getElementById('recordForm');
+            const formData = new FormData(form);
+            const table = formData.get('table');
+            const id = formData.get('id');
+            
+            // Get form values
+            const record = {};
+            for (let [key, value] of formData.entries()) {
+                if (key !== 'table' && key !== 'id') {
+                    record[key] = value;
+                }
+            }
+            
+            // Validate
+            let isValid = true;
+            form.querySelectorAll('[required]').forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = '#e74c3c';
+                } else {
+                    input.style.borderColor = '#ddd';
+                }
+            });
+            
+            if (!isValid) {
+                showAlert('Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            // Process based on edit or create
+            if (id) {
+                // Edit existing record
+                record.id = parseInt(id);
+                const index = database[table].findIndex(r => r.id === parseInt(id));
+                if (index !== -1) {
+                    database[table][index] = record;
+                    
+                    // Add activity log
+                    addActivityLog('UPDATE', table, parseInt(id));
+                    
+                    showAlert(`${table.slice(0, -1)} updated successfully!`, 'success');
+                }
+            } else {
+                // Create new record
+                record.id = getNextId(table);
+                
+                // Calculate total for orders
+                if (table === 'orders') {
+                    const product = database.products.find(p => p.name === record.product);
+                    if (product) {
+                        record.total = (parseFloat(product.price) * parseInt(record.quantity)).toFixed(2);
+                    }
+                }
+                
+                database[table].push(record);
+                
+                // Add activity log
+                addActivityLog('CREATE', table, record.id);
+                
+                showAlert(`${table.slice(0, -1)} created successfully!`, 'success');
+            }
+            
+            // Refresh tables
+            updateDashboardStats();
+            renderActivityLogs();
+            
+            if (table === 'users') renderUsersTable();
+            if (table === 'products') renderProductsTable();
+            if (table === 'orders') renderOrdersTable();
+            
+            // Close modal
+            closeModal();
+        }
+        
+        // Delete a record
+        function deleteRecord(table, id) {
+            if (!confirm(`Are you sure you want to delete this ${table.slice(0, -1)}?`)) {
+                return;
+            }
+            
+            const index = database[table].findIndex(r => r.id === id);
+            if (index !== -1) {
+                database[table].splice(index, 1);
+                
+                // Add activity log
+                addActivityLog('DELETE', table, id);
+                
+                showAlert(`${table.slice(0, -1)} deleted successfully!`, 'success');
+                
+                // Refresh tables
+                updateDashboardStats();
+                renderActivityLogs();
+                
+                if (table === 'users') renderUsersTable();
+                if (table === 'products') renderProductsTable();
+                if (table === 'orders') renderOrdersTable();
+            }
+        }
+        
+        // Generate dynamic form for create view
+        function generateDynamicForm(table) {
+            const dynamicForm = document.getElementById('dynamicForm');
+            dynamicForm.innerHTML = '';
+            
+            if (!table) return;
+            
+            const form = document.createElement('form');
+            form.id = 'createForm';
+            
+            // Add hidden field for table
+            const tableInput = document.createElement('input');
+            tableInput.type = 'hidden';
+            tableInput.name = 'table';
+            tableInput.value = table;
+            form.appendChild(tableInput);
+            
+            // Define form fields based on table
+            let fields = [];
+            
+            if (table === 'users') {
+                fields = [
+                    { name: 'username', label: 'Username', type: 'text', required: true },
+                    { name: 'email', label: 'Email', type: 'email', required: true },
+                    { name: 'password', label: 'Password', type: 'password', required: true },
+                    { name: 'role', label: 'Role', type: 'select', options: ['Administrator', 'Manager', 'Editor', 'Viewer'], required: true },
+                    { name: 'status', label: 'Status', type: 'select', options: ['Active', 'Inactive'], required: false }
+                ];
+            } else if (table === 'products') {
+                fields = [
+                    { name: 'name', label: 'Product Name', type: 'text', required: true },
+                    { name: 'description', label: 'Description', type: 'textarea', required: false },
+                    { name: 'category', label: 'Category', type: 'select', options: ['Electronics', 'Accessories', 'Clothing', 'Books', 'Home & Garden'], required: true },
+                    { name: 'price', label: 'Price', type: 'number', step: '0.01', required: true },
+                    { name: 'stock', label: 'Stock Quantity', type: 'number', required: true }
+                ];
+            } else if (table === 'orders') {
+                // Get available products for dropdown
+                const productOptions = database.products.map(p => p.name);
+                
+                fields = [
+                    { name: 'customer', label: 'Customer Name', type: 'text', required: true },
+                    { name: 'email', label: 'Customer Email', type: 'email', required: true },
+                    { name: 'product', label: 'Product', type: 'select', options: productOptions, required: true },
+                    { name: 'quantity', label: 'Quantity', type: 'number', required: true },
+                    { name: 'address', label: 'Shipping Address', type: 'textarea', required: false }
+                ];
+            }
+            
+            // Create form fields
+            fields.forEach(field => {
+                const formGroup = document.createElement('div');
+                formGroup.className = 'form-group';
+                
+                const label = document.createElement('label');
+                label.textContent = field.label;
+                label.setAttribute('for', `create_${field.name}`);
+                
+                let input;
+                
+                if (field.type === 'select') {
+                    input = document.createElement('select');
+                    input.id = `create_${field.name}`;
+                    input.name = field.name;
+                    input.required = field.required;
+                    
+                    // Add default option
+                    const defaultOption = document.createElement('option');
+                    defaultOption.value = '';
+                    defaultOption.textContent = `-- Select ${field.label} --`;
+                    input.appendChild(defaultOption);
+                    
+                    // Add options
+                    field.options.forEach(option => {
+                        const optionEl = document.createElement('option');
+                        optionEl.value = option;
+                        optionEl.textContent = option;
+                        input.appendChild(optionEl);
+                    });
+                } else if (field.type === 'textarea') {
+                    input = document.createElement('textarea');
+                    input.id = `create_${field.name}`;
+                    input.name = field.name;
+                    input.required = field.required;
+                    input.rows = 3;
+                } else {
+                    input = document.createElement('input');
+                    input.type = field.type;
+                    input.id = `create_${field.name}`;
+                    input.name = field.name;
+                    input.required = field.required;
+                    
+                    if (field.step) {
+                        input.step = field.step;
+                    }
+                }
+                
+                formGroup.appendChild(label);
+                formGroup.appendChild(input);
+                form.appendChild(formGroup);
+            });
+            
+            // Add submit button
+            const formFooter = document.createElement('div');
+            formFooter.className = 'form-footer';
+            
+            const submitBtn = document.createElement('button');
+            submitBtn.type = 'button';
+            submitBtn.className = 'btn btn-success';
+            submitBtn.innerHTML = '<i class="fas fa-save"></i> Create Record';
+            submitBtn.addEventListener('click', submitCreateForm);
+            
+            formFooter.appendChild(submitBtn);
+            form.appendChild(formFooter);
+            
+            dynamicForm.appendChild(form);
+        }
+        
+        // Submit create form
+        function submitCreateForm() {
+            const form = document.getElementById('createForm');
+            const formData = new FormData(form);
+            const table = formData.get('table');
+            
+            // Get form values
+            const record = {};
+            for (let [key, value] of formData.entries()) {
+                if (key !== 'table') {
+                    record[key] = value;
+                }
+            }
+            
+            // Validate
+            let isValid = true;
+            form.querySelectorAll('[required]').forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = '#e74c3c';
+                } else {
+                    input.style.borderColor = '#ddd';
+                }
+            });
+            
+            if (!isValid) {
+                showAlert('Please fill in all required fields.', 'error');
+                return;
+            }
+            
+            // Create new record
+            record.id = getNextId(table);
+            
+            // Add default values
+            if (table === 'users') {
+                record.created = new Date().toISOString().split('T')[0];
+                if (!record.status) record.status = 'Active';
+            } else if (table === 'products') {
+                record.status = parseInt(record.stock) > 0 ? 'In Stock' : 'Out of Stock';
+            } else if (table === 'orders') {
+                const product = database.products.find(p => p.name === record.product);
+                if (product) {
+                    record.total = (parseFloat(product.price) * parseInt(record.quantity)).toFixed(2);
+                }
+                record.status = 'Pending';
+                record.date = new Date().toISOString().split('T')[0];
+            }
+            
+            database[table].push(record);
+            
+            // Add activity log
+            addActivityLog('CREATE', table, record.id);
+            
+            showAlert(`${table.slice(0, -1)} created successfully!`, 'success');
+            
+            // Refresh tables
+            updateDashboardStats();
+            renderActivityLogs();
+            
+            if (table === 'users') renderUsersTable();
+            if (table === 'products') renderProductsTable();
+            if (table === 'orders') renderOrdersTable();
+            
+            // Reset form
+            form.reset();
+        }
+        
+        // Get next ID for a table
+        function getNextId(table) {
+            const items = database[table];
+            if (items.length === 0) return 1;
+            return Math.max(...items.map(item => item.id)) + 1;
+        }
+        
+        // Add activity log
+        function addActivityLog(action, table, recordId) {
+            const newLog = {
+                id: database.activity.length + 1,
+                action: action,
+                table: table,
+                recordId: recordId,
+                timestamp: new Date().toISOString().replace('T', ' ').substring(0, 19),
+                user: 'admin' // In a real app, this would be the logged-in user
+            };
+            
+            database.activity.unshift(newLog);
+            
+            // Keep only last 10 activity logs
+            if (database.activity.length > 10) {
+                database.activity = database.activity.slice(0, 10);
+            }
+        }
+        
+        // Show alert message
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            
+            const alert = document.createElement('div');
+            alert.className = `alert ${type}`;
+            
+            alert.innerHTML = `
+                <div>${message}</div>
+                <button class="alert-close">&times;</button>
+            `;
+            
+            alertContainer.appendChild(alert);
+            
+            // Close button
+            alert.querySelector('.alert-close').addEventListener('click', () => {
+                alert.remove();
+            });
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alert.parentNode) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+        
+        // Refresh all data
+        function refreshData() {
+            // In a real application, this would fetch fresh data from a server
+            showAlert('Data refreshed successfully!', 'success');
+            
+            // Simulate a small delay
+            setTimeout(() => {
+                updateDashboardStats();
+                renderActivityLogs();
+                renderUsersTable();
+                renderProductsTable();
+                renderOrdersTable();
+            }, 300);
+        }
+    </script>
+</body>
+</html>

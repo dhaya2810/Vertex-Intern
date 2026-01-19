@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenwood University | Excellence in Education</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a472a;
+            --secondary: #2a623d;
+            --accent: #ffc107;
+            --light: #f5f5f5;
+            --dark: #222;
+            --gray: #6c757d;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .top-bar {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .contact-info span {
+            margin-right: 1.5rem;
+        }
+        
+        .contact-info i {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+        
+        .social-icons a {
+            color: white;
+            margin-left: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+        
+        .main-header {
+            padding: 1.2rem 0;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            display: block;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 70%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 71, 42, 0.85), rgba(26, 71, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 10rem 0 6rem;
+            margin-top: 140px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 0.9rem 2.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #e6ac00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #153d23;
+        }
+        
+        /* Section Styles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+        }
+        
+        /* Programs Section */
+        .programs {
+            padding: 5rem 0;
+        }
+        
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .program-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .program-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .program-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .program-card:hover .program-img img {
+            transform: scale(1.05);
+        }
+        
+        .program-content {
+            padding: 1.8rem;
+        }
+        
+        .program-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+        
+        .program-content p {
+            color: var(--gray);
+            margin-bottom: 1.2rem;
+        }
+        
+        /* Admissions Section */
+        .admissions {
+            background-color: var(--light);
+            padding: 5rem 0;
+        }
+        
+        .admissions-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .admissions-info h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .admissions-info p {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .admissions-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .admissions-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .admissions-list i {
+            color: var(--accent);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .admissions-form {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Campus Life Section */
+        .campus-life {
+            padding: 5rem 0;
+        }
+        
+        .campus-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tab-btn {
+            padding: 0.8rem 2rem;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .campus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .campus-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .campus-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .campus-card-content {
+            padding: 1.5rem;
+        }
+        
+        .campus-card-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+        
+        /* Events Section */
+        .events {
+            background-color: var(--light);
+            padding: 5rem 0;
+        }
+        
+        .events-slider {
+            position: relative;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        
+        .events-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .event-card {
+            min-width: 100%;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .event-date {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .event-date .day {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .event-date .month {
+            font-size: 1.2rem;
+            display: block;
+        }
+        
+        .event-content {
+            padding: 1.8rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .event-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+        
+        .event-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .event-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .slider-btn {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .slider-btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 4rem 0;
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        
+        .stat-item p {
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: #ddd;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo-icon {
+            background-color: var(--accent);
+            color: var(--dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-logo-text h3 {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .footer-links h4, .footer-contact h4, .footer-newsletter h4 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        
+        .footer-links h4::after, .footer-contact h4::after, .footer-newsletter h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .footer-contact i {
+            color: var(--accent);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 1.5rem;
+        }
+        
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .newsletter-form button {
+            background-color: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 0 1.2rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #e6ac00;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .admissions-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .events-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .event-card {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar {
+                display: none;
+            }
+            
+            .main-header {
+                padding: 1rem 0;
+            }
+            
+            .hero {
+                margin-top: 100px;
+                padding: 7rem 0 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 100px;
+                left: 0;
+                right: 0;
+                background-color: white;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links li {
+                width: 100%;
+            }
+            
+            .nav-links a {
+                padding: 1rem 0;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .nav-links a::after {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .programs-grid, .campus-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .admissions-form {
+                padding: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> (123) 456-7890</span>
+                    <span><i class="fas fa-envelope"></i> info@greenwood.edu</span>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Greenwood University</h1>
+                        <p>Excellence in Education Since 1950</p>
+                    </div>
+                </a>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#admissions">Admissions</a></li>
+                    <li><a href="#campus">Campus Life</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Shaping Tomorrow's Leaders</h1>
+            <p>Greenwood University is a premier institution dedicated to academic excellence, innovative research, and holistic student development. Join our community of scholars and innovators.</p>
+            <a href="#admissions" class="btn">Apply Now</a>
+            <a href="#programs" class="btn btn-primary">Explore Programs</a>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs" id="programs">
+        <div class="container">
+            <div class="section-title">
+                <h2>Academic Programs</h2>
+                <p>Explore our diverse range of undergraduate and graduate programs designed to prepare students for successful careers.</p>
+            </div>
+            <div class="programs-grid" id="programsGrid">
+                <!-- Programs will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section class="admissions" id="admissions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Admissions</h2>
+                <p>Start your journey at Greenwood University. Learn about our admission requirements, deadlines, and application process.</p>
+            </div>
+            <div class="admissions-content">
+                <div class="admissions-info">
+                    <h3>Join Our Academic Community</h3>
+                    <p>Greenwood University welcomes applications from students around the world. We seek talented, motivated individuals who will contribute to our vibrant campus community.</p>
+                    
+                    <ul class="admissions-list">
+                        <li><i class="fas fa-check-circle"></i> <strong>Application Deadline:</strong> Fall Semester: June 15</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Required Documents:</strong> Transcripts, Test Scores, Personal Statement</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Financial Aid:</strong> Scholarships and grants available</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>International Students:</strong> Additional requirements apply</li>
+                    </ul>
+                    
+                    <p>Our admissions team is available to guide you through the application process and answer any questions you may have.</p>
+                    
+                    <a href="#" class="btn">Download Brochure</a>
+                </div>
+                
+                <div class="admissions-form">
+                    <h3>Request Information</h3>
+                    <p>Fill out the form below to receive more information about our programs and admissions process.</p>
+                    
+                    <form id="admissionForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="programInterest">Program of Interest</label>
+                            <select id="programInterest" required>
+                                <option value="">Select a program</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="business">Business Administration</option>
+                                <option value="computer-science">Computer Science</option>
+                                <option value="medicine">Medicine</option>
+                                <option value="arts">Liberal Arts</option>
+                                <option value="law">Law</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="educationLevel">Education Level</label>
+                            <select id="educationLevel" required>
+                                <option value="">Select level</option>
+                                <option value="undergraduate">Undergraduate</option>
+                                <option value="graduate">Graduate</option>
+                                <option value="phd">PhD</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Questions or Comments</label>
+                            <textarea id="message" rows="4"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Life Section -->
+    <section class="campus-life" id="campus">
+        <div class="container">
+            <div class="section-title">
+                <h2>Campus Life</h2>
+                <p>Discover our vibrant campus community with state-of-the-art facilities, student organizations, and recreational activities.</p>
+            </div>
+            
+            <div class="campus-tabs">
+                <button class="tab-btn active" data-tab="facilities">Campus Facilities</button>
+                <button class="tab-btn" data-tab="activities">Student Activities</button>
+                <button class="tab-btn" data-tab="housing">Housing</button>
+                <button class="tab-btn" data-tab="sports">Athletics</button>
+            </div>
+            
+            <div class="tab-content active" id="facilities">
+                <div class="campus-grid">
+                    <div class="campus-card">
+                        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Library">
+                        <div class="campus-card-content">
+                            <h3>University Library</h3>
+                            <p>State-of-the-art library with over 500,000 volumes, digital resources, and collaborative study spaces.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="campus-card">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Science Center">
+                        <div class="campus-card-content">
+                            <h3>Science & Innovation Center</h3>
+                            <p>Modern laboratories and research facilities for STEM disciplines and interdisciplinary studies.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="campus-card">
+                        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student Center">
+                        <div class="campus-card-content">
+                            <h3>Student Center</h3>
+                            <p>Hub of campus life with dining options, meeting spaces, and student organization offices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="activities">
+                <div class="campus-grid">
+                    <div class="campus-card">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Student Organizations">
+                        <div class="campus-card-content">
+                            <h3>Student Organizations</h3>
+                            <p>Over 100 student-led clubs and organizations covering academic, cultural, and recreational interests.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="campus-card">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cultural Events">
+                        <div class="campus-card-content">
+                            <h3>Cultural Events</h3>
+                            <p>Regular concerts, theater productions, art exhibitions, and guest lectures throughout the year.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="campus-card">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Community Service">
+                        <div class="campus-card-content">
+                            <h3>Community Service</h3>
+                            <p>Opportunities for students to engage with the local community through volunteer programs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="container">
+            <div class="section-title">
+                <h2>Upcoming Events</h2>
+                <p>Stay connected with campus happenings, academic conferences, and social events throughout the year.</p>
+            </div>
+            
+            <div class="events-slider">
+                <div class="events-container" id="eventsContainer">
+                    <!-- Events will be generated by JavaScript -->
+                </div>
+                
+                <div class="slider-controls">
+                    <div class="slider-btn" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="slider-btn" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 id="studentsCount">0</h3>
+                    <p>Students Enrolled</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="facultyCount">0</h3>
+                    <p>Faculty Members</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="programsCount">0</h3>
+                    <p>Academic Programs</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="alumniCount">0</h3>
+                    <p>Alumni Worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="footer-logo-text">
+                            <h3>Greenwood University</h3>
+                        </div>
+                    </div>
+                    <p>Greenwood University is committed to providing a transformative educational experience that prepares students for leadership in a rapidly changing world.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#programs">Academic Programs</a></li>
+                        <li><a href="#admissions">Admissions</a></li>
+                        <li><a href="#campus">Campus Life</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 University Avenue, Greenwood City</p>
+                    <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@greenwood.edu</p>
+                    <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM</p>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to our newsletter to receive updates on programs, events, and campus news.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Greenwood University. All rights reserved. | <a href="#" style="color: #aaa;">Privacy Policy</a> | <a href="#" style="color: #aaa;">Terms of Use</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Programs data
+        const programs = [
+            { id: 1, name: 'Computer Science', description: 'Cutting-edge program in software development, AI, and data science.', image: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+            { id: 2, name: 'Business Administration', description: 'Comprehensive business education with focus on leadership and innovation.', image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+            { id: 3, name: 'Engineering', description: 'Hands-on engineering programs in mechanical, electrical, and civil disciplines.', image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+            { id: 4, name: 'Medicine', description: 'Rigorous medical training with clinical experience and research opportunities.', image: 'https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+            { id: 5, name: 'Liberal Arts', description: 'Interdisciplinary studies in humanities, social sciences, and creative arts.', image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+            { id: 6, name: 'Law', description: 'Juris Doctor program preparing students for legal practice and public service.', image: 'https://images.unsplash.com/photo-1589391886085-8b6b0ac72a1a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+        ];
+        
+        // Display programs
+        const programsGrid = document.getElementById('programsGrid');
+        
+        programs.forEach(program => {
+            const programCard = document.createElement('div');
+            programCard.className = 'program-card';
+            
+            programCard.innerHTML = `
+                <div class="program-img">
+                    <img src="${program.image}" alt="${program.name}">
+                </div>
+                <div class="program-content">
+                    <h3>${program.name}</h3>
+                    <p>${program.description}</p>
+                    <a href="#" class="btn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">Learn More</a>
+                </div>
+            `;
+            
+            programsGrid.appendChild(programCard);
+        });
+        
+        // Campus tabs functionality
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Events data
+        const events = [
+            { id: 1, title: 'Open House 2023', description: 'Prospective students are invited to tour campus, meet faculty, and learn about academic programs.', date: '15', month: 'NOV', time: '10:00 AM', location: 'Main Campus' },
+            { id: 2, title: 'Annual Research Symposium', description: 'Showcase of student and faculty research across all disciplines with keynote speakers.', date: '22', month: 'NOV', time: '9:00 AM', location: 'Science Center' },
+            { id: 3, title: 'Alumni Homecoming Weekend', description: 'Annual reunion for Greenwood University alumni with special events and networking opportunities.', date: '05', month: 'DEC', time: 'All Day', location: 'Various Campus Locations' },
+        ];
+        
+        // Events slider
+        const eventsContainer = document.getElementById('eventsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentEventIndex = 0;
+        
+        // Display events
+        events.forEach(event => {
+            const eventCard = document.createElement('div');
+            eventCard.className = 'event-card';
+            
+            eventCard.innerHTML = `
+                <div class="event-date">
+                    <span class="day">${event.date}</span>
+                    <span class="month">${event.month}</span>
+                </div>
+                <div class="event-content">
+                    <h3>${event.title}</h3>
+                    <p>${event.description}</p>
+                    <div class="event-meta">
+                        <span><i class="far fa-clock"></i> ${event.time}</span>
+                        <span><i class="fas fa-map-marker-alt"></i> ${event.location}</span>
+                    </div>
+                    <a href="#" class="btn" style="margin-top: 1rem; padding: 0.6rem 1.5rem; font-size: 0.9rem;">Register Now</a>
+                </div>
+            `;
+            
+            eventsContainer.appendChild(eventCard);
+        });
+        
+        // Initialize events slider
+        const eventCards = document.querySelectorAll('.event-card');
+        
+        function showEvent(index) {
+            eventsContainer.style.transform = `translateX(-${index * 100}%)`;
+            currentEventIndex = index;
+        }
+        
+        // Event slider controls
+        nextBtn.addEventListener('click', () => {
+            currentEventIndex = (currentEventIndex + 1) % eventCards.length;
+            showEvent(currentEventIndex);
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            currentEventIndex = (currentEventIndex - 1 + eventCards.length) % eventCards.length;
+            showEvent(currentEventIndex);
+        });
+        
+        // Auto-advance events slider
+        setInterval(() => {
+            currentEventIndex = (currentEventIndex + 1) % eventCards.length;
+            showEvent(currentEventIndex);
+        }, 5000);
+        
+        // Animated counters
+        const studentsCount = document.getElementById('studentsCount');
+        const facultyCount = document.getElementById('facultyCount');
+        const programsCount = document.getElementById('programsCount');
+        const alumniCount = document.getElementById('alumniCount');
+        
+        const targetStudents = 12500;
+        const targetFaculty = 850;
+        const targetPrograms = 120;
+        const targetAlumni = 75000;
+        
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, 20);
+        }
+        
+        // Start counters when stats section is in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(studentsCount, targetStudents);
+                    animateCounter(facultyCount, targetFaculty);
+                    animateCounter(programsCount, targetPrograms);
+                    animateCounter(alumniCount, targetAlumni);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.stats'));
+        
+        // Admission form submission
+        const admissionForm = document.getElementById('admissionForm');
+        
+        admissionForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const program = document.getElementById('programInterest').value;
+            
+            // In a real application, you would send this data to a server
+            alert(`Thank you, ${name}! Your information request for ${program} has been received. We will contact you at ${email} with more details.`);
+            
+            // Reset form
+            admissionForm.reset();
+        });
+        
+        // Newsletter form submission
+        const newsletterForm = document.getElementById('newsletterForm');
+        
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailInput = this.querySelector('input[type="email"]');
+            
+            if (emailInput.value) {
+                alert(`Thank you for subscribing to our newsletter! Confirmation sent to ${emailInput.value}.`);
+                emailInput.value = '';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
